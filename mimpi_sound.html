@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="id" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Muhammad Sabri Zhalifunnas | Immersive Digital Experience</title>
+    <meta name="description" content="Portfolio of Muhammad Sabri Zhalifunnas - Digital Creator, Strategist, and Future Father. Crafting digital legacies with precision and emotion.">
+    <meta name="keywords" content="Digital Creator, Social Media Specialist, Creative Director, Ikram Academy, Portfolio, WebGL, Interactive Design">
+    <meta name="theme-color" content="#030712">
+    <meta name="author" content="Muhammad Sabri Zhalifunnas">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Syncopate:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Italiana&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bg: '#030712',
+                        surface: '#0f172a',
+                        surface2: '#1e293b',
+                        cyan: { 
+                            DEFAULT: '#22d3ee', 
+                            dim: 'rgba(34, 211, 238, 0.1)',
+                            bright: '#67e8f9'
+                        },
+                        gold: '#ffd700',
+                        accent: '#8b5cf6'
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Syncopate', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        mono: ['Space Mono', 'monospace'],
+                        elegant: ['Italiana', 'serif'],
+                    },
+                    fontSize: {
+                        '10xl': '10rem',
+                        '11xl': '12rem',
+                    },
+                    letterSpacing: {
+                        'ultra': '0.3em',
+                    },
+                    animation: {
+                        'spin-slow': 'spin 20s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                        'grain': 'grain 8s steps(10) infinite',
+                        'marquee': 'marquee 25s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.5, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.05)' },
+                        },
+                        grain: {
+                            '0%, 100%': { transform: 'translate(0, 0)' },
+                            '10%': { transform: 'translate(-5%, -10%)' },
+                            '20%': { transform: 'translate(-15%, 5%)' },
+                            '30%': { transform: 'translate(7%, -25%)' },
+                            '40%': { transform: 'translate(-5%, 25%)' },
+                            '50%': { transform: 'translate(-15%, 10%)' },
+                            '60%': { transform: 'translate(15%, 0%)' },
+                            '70%': { transform: 'translate(0%, 15%)' },
+                            '80%': { transform: 'translate(3%, 35%)' },
+                            '90%': { transform: 'translate(-10%, 10%)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script src="https://unpkg.com/split-type"></script>
+
+    <style>
+        /* -------------------------------------------------------------------------- */
+        /* CORE STYLES & VARIABLES                                */
+        /* -------------------------------------------------------------------------- */
+        
+        :root {
+            --c-bg: #030712;
+            --c-surface: rgba(255, 255, 255, 0.03);
+            --c-border: rgba(255, 255, 255, 0.08);
+            --c-cyan: #22d3ee;
+            --c-cyan-glow: rgba(34, 211, 238, 0.4);
+            --c-purple: #8b5cf6;
+            --c-text: #f1f5f9;
+            --c-text-muted: #94a3b8;
+            
+            --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
+            --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
+            --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after { box-sizing: border-box; }
+        ::selection { background: var(--c-cyan); color: var(--c-bg); }
+        
+        html { font-size: 16px; scroll-behavior: auto !important; }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--c-bg);
+            color: var(--c-text);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            cursor: none;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--c-bg); }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--c-cyan); }
+
+        /* Canvas z-index fix */
+        #webgl-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: 0; pointer-events: none; opacity: 0; transition: opacity 2s ease;
+        }
+        #webgl-canvas.loaded { opacity: 1; }
+
+        /* MASCOT CANVAS STYLING (NEW & FIXED) */
+        #mascot-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            z-index: 5; pointer-events: none; /* Must be below UI (z-10) but above Background (z-0) */
+        }
+
+        /* UI Layering System */
+        .layer-ui { position: relative; z-index: 10; }
+        .layer-overlay { position: fixed; z-index: 50; }
+        .layer-modal { position: fixed; z-index: 100; }
+        .layer-cursor { position: fixed; z-index: 9999; pointer-events: none; }
+
+        /* -------------------------------------------------------------------------- */
+        /* CUSTOM CURSOR SYSTEM                                                   */
+        /* -------------------------------------------------------------------------- */
+        .cursor-dot {
+            width: 8px; height: 8px; background: white; border-radius: 50%;
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            mix-blend-mode: difference; transition: transform 0.1s;
+        }
+        .cursor-ring {
+            width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3); border-radius: 50%;
+            position: fixed; top: 0; left: 0; transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s, background-color 0.3s, border-color 0.3s;
+            pointer-events: none; display: flex; align-items: center; justify-content: center;
+        }
+        .cursor-label {
+            font-family: 'Syncopate', sans-serif; font-size: 10px; font-weight: 700; color: black;
+            opacity: 0; transform: scale(0); transition: all 0.3s;
+        }
+
+        /* Cursor States */
+        body.is-hovering .cursor-ring { width: 60px; height: 60px; background: rgba(255,255,255,0.1); border-color: transparent; backdrop-filter: blur(2px); }
+        body.is-hovering .cursor-dot { transform: translate(-50%, -50%) scale(0.5); }
+
+        body.is-view-project .cursor-ring { 
+            width: 100px; height: 100px; background: var(--c-cyan); border-color: transparent; 
+            mix-blend-mode: normal;
+        }
+        body.is-view-project .cursor-label { opacity: 1; transform: scale(1); }
+        body.is-view-project .cursor-dot { opacity: 0; }
+        
+        body.is-view-service .cursor-ring { 
+            width: 100px; height: 100px; background: var(--c-purple); border-color: transparent; 
+            mix-blend-mode: normal;
+        }
+        body.is-view-service .cursor-label { opacity: 1; transform: scale(1); }
+        body.is-view-service .cursor-dot { opacity: 0; }
+        
+        body.is-dragging .cursor-ring { width: 40px; height: 40px; background: white; border-color: transparent; }
+        body.is-dragging .cursor-dot { opacity: 0; }
+
+        /* -------------------------------------------------------------------------- */
+        /* COMPONENTS                                                             */
+        /* -------------------------------------------------------------------------- */
+        
+        /* Glass Cards - Advanced */
+        .glass-panel {
+            background: var(--c-surface);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--c-border);
+            transition: all 0.5s var(--ease-out-expo);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .glass-panel:hover {
+            border-color: var(--c-cyan-glow);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px) scale(1.005);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Glitch Text Effect */
+        .glitch { position: relative; overflow: hidden; }
+        .glitch span { display: inline-block; position: relative; }
+        .glitch::before, .glitch::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--c-bg); opacity: 0.8;
+        }
+        .glitch::before {
+            color: #ff00ff; z-index: -1; clip-path: inset(20% 0 80% 0);
+            animation: glitch-anim-1 2.5s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            color: #00ffff; z-index: -2; clip-path: inset(80% 0 20% 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 { 0% {clip-path: inset(20% 0 80% 0); transform:translate(-2px,0)} 100% {clip-path: inset(60% 0 10% 0); transform:translate(2px,0)} }
+        @keyframes glitch-anim-2 { 0% {clip-path: inset(10% 0 60% 0); transform:translate(2px,0)} 100% {clip-path: inset(80% 0 5% 0); transform:translate(-2px,0)} }
+
+        /* Loader */
+        .loader-wrap {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: #030712; z-index: 99999;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .loader-text {
+            font-family: 'Syncopate', sans-serif; font-size: 5vw; color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2); position: relative;
+        }
+        .loader-text::after {
+            content: attr(data-text); position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+            color: var(--c-cyan); overflow: hidden; white-space: nowrap;
+            animation: loader-fill 2s ease-in-out forwards; border-right: 2px solid var(--c-cyan);
+        }
+        @keyframes loader-fill { 0% {width: 0%} 100% {width: 100%} }
+        
+        /* === NEW FEATURE 1: Tech Ring Loader Animation === */
+        .loader-ring-svg {
+            position: absolute; width: 60vh; height: 60vh;
+            pointer-events: none; opacity: 0.3;
+            animation: spin-slow 10s linear infinite;
+        }
+        .loader-percent {
+            font-family: 'Space Mono', monospace; font-size: 14px;
+            color: var(--c-cyan); margin-top: 1rem;
+            opacity: 0.8;
+        }
+
+        /* === NEW FEATURE 2: Click Effect Styles === */
+        .click-spark {
+            position: fixed; pointer-events: none; 
+            width: 3px; height: 3px; background: white; border-radius: 50%;
+            z-index: 99999; top: 0; left: 0;
+            box-shadow: 0 0 10px var(--c-cyan);
+        }
+        .click-ripple {
+            position: fixed; pointer-events: none;
+            border: 1px solid var(--c-cyan);
+            border-radius: 50%; z-index: 99998;
+            top: 0; left: 0; transform: translate(-50%, -50%);
+        }
+
+        /* Audio Toggle */
+        .audio-toggle {
+            position: fixed; bottom: 40px; right: 40px; width: 50px; height: 50px;
+            border-radius: 50%; border: 1px solid var(--c-border);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 900; background: var(--c-bg); cursor: pointer;
+            transition: all 0.3s;
+        }
+        .audio-toggle:hover { border-color: var(--c-cyan); transform: scale(1.1); box-shadow: 0 0 20px var(--c-cyan-glow); }
+        .audio-bars { display: flex; gap: 3px; align-items: flex-end; height: 15px; }
+        .bar { width: 2px; background: var(--c-text); animation: audio-wave 0.5s infinite ease-in-out alternate; }
+        .bar:nth-child(1) { height: 60%; animation-delay: 0.1s; }
+        .bar:nth-child(2) { height: 30%; animation-delay: 0.3s; }
+        .bar:nth-child(3) { height: 90%; animation-delay: 0s; }
+        .bar:nth-child(4) { height: 50%; animation-delay: 0.2s; }
+        .audio-toggle.muted .bar { animation: none; height: 2px; }
+        @keyframes audio-wave { 0% {height: 20%} 100% {height: 100%} }
+
+        /* Project Gallery Horizontal */
+        .gallery-track-wrap { overflow: hidden; width: 100%; position: relative; height: 100vh; display: flex; align-items: center; }
+        .gallery-track { display: flex; gap: 6vw; padding-left: 10vw; padding-right: 10vw; width: max-content; }
+        
+        /* Modal Transitions (Project & Service) */
+        .modal-overlay {
+            position: fixed; inset: 0; background: var(--c-bg); z-index: 2000;
+            transform: translateY(100%); transition: transform 0.8s var(--ease-in-out-quart);
+            overflow-y: auto; pointer-events: none; opacity: 0;
+        }
+        .modal-overlay.active { transform: translateY(0); pointer-events: auto; opacity: 1; }
+        
+        /* Service Modal Specifics */
+        .service-modal-header {
+            background-size: cover; background-position: center; position: relative;
+            height: 50vh; display: flex; align-items: flex-end; padding-bottom: 4rem;
+        }
+        .service-modal-header::after {
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(to top, var(--c-bg), transparent);
+        }
+        
+        /* Reveal Animations */
+        .reveal-wrapper { overflow: hidden; position: relative; }
+        .reveal-content { transform: translateY(100%); transition: transform 1.2s var(--ease-out-expo); }
+        .is-inview .reveal-content { transform: translateY(0); }
+        
+        .char { display: inline-block; } /* For SplitType */
+
+        /* Grid Background Utility */
+        .bg-grid {
+            background-size: 50px 50px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+        }
+        
+        /* Grain Overlay */
+        .bg-grain {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 999;
+            opacity: 0.05; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+        }
+
+        /* Image Parallax Container */
+        .img-container { overflow: hidden; }
+        .img-container img { transform: scale(1.1); transition: transform 1.5s var(--ease-out-expo); }
+        .gallery-item:hover .img-container img { transform: scale(1); }
+
+    </style>
+</head>
+<body data-lenis-prevent-touch class="antialiased">
+
+    <div class="loader-wrap" id="loader">
+        <svg class="loader-ring-svg" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="#22d3ee" stroke-width="0.2" stroke-dasharray="2 4"/>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="#22d3ee" stroke-width="0.1" stroke-dasharray="10 10" opacity="0.5"/>
+            <circle cx="50" cy="50" r="25" fill="none" stroke="#8b5cf6" stroke-width="0.5" stroke-dasharray="70 200" stroke-linecap="round"/>
+        </svg>
+
+        <div class="loader-text" data-text="MSZ.DESIGN">MSZ.DESIGN</div>
+        <div class="mt-4 text-xs font-mono text-cyan-500/50 tracking-[0.5em] uppercase animate-pulse">Initialising System Core...</div>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+
+    <div class="bg-grain"></div>
+
+    <div class="layer-cursor">
+        <div class="cursor-dot"></div>
+        <div class="cursor-ring">
+            <span class="cursor-label">OPEN</span>
+        </div>
+    </div>
+
+    <canvas id="webgl-canvas"></canvas>
+
+    <canvas id="mascot-canvas"></canvas>
+
+    <div class="audio-toggle" id="audioBtn">
+        <div class="audio-bars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-10 right-10 z-[800] hidden md:block text-right mix-blend-difference pointer-events-none">
+        <div class="flex flex-col items-end">
+            <div class="text-[10px] font-mono text-cyan-400 tracking-[0.2em] mb-1">JAKARTA, ID [WIB]</div>
+            <div id="clockDisplay" class="text-4xl font-display font-bold text-white leading-none">00:00:00</div>
+        </div>
+    </div>
+
+    <header class="fixed top-0 left-0 w-full p-8 z-50 mix-blend-difference pointer-events-none">
+        <div class="flex justify-between items-center w-full pointer-events-auto">
+            <a href="#" class="group relative inline-block cursor-none" data-hover-text="HOME">
+                <div class="font-display text-2xl font-bold tracking-tighter text-white">
+                    M<span class="text-cyan-400">.</span>S<span class="text-cyan-400">.</span>Z
+                </div>
+            </a>
+
+            <nav class="hidden md:flex gap-12">
+                <a href="#about" class="nav-item text-xs font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-white transition-colors relative group cursor-none">
+                    <span class="reveal-wrapper block"><span class="reveal-content block group-hover:-translate-y-full transition-transform duration-300">About</span></span>
+                    <span class="absolute top-0 left-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 text-cyan-400">About</span>
+                </a>
+                <a href="#projects" class="nav-item text-xs font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-white transition-colors relative group cursor-none">
+                    <span class="reveal-wrapper block"><span class="reveal-content block group-hover:-translate-y-full transition-transform duration-300">Works</span></span>
+                    <span class="absolute top-0 left-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 text-cyan-400">Works</span>
+                </a>
+                <a href="#services" class="nav-item text-xs font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-white transition-colors relative group cursor-none">
+                    <span class="reveal-wrapper block"><span class="reveal-content block group-hover:-translate-y-full transition-transform duration-300">Services</span></span>
+                    <span class="absolute top-0 left-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 text-cyan-400">Services</span>
+                </a>
+                <a href="#journal" class="nav-item text-xs font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-white transition-colors relative group cursor-none">
+                    <span class="reveal-wrapper block"><span class="reveal-content block group-hover:-translate-y-full transition-transform duration-300">Thoughts</span></span>
+                    <span class="absolute top-0 left-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 text-cyan-400">Thoughts</span>
+                </a>
+                <a href="#contact" class="nav-item text-xs font-bold tracking-[0.2em] uppercase text-gray-400 hover:text-white transition-colors relative group cursor-none">
+                    <span class="reveal-wrapper block"><span class="reveal-content block group-hover:-translate-y-full transition-transform duration-300">Contact</span></span>
+                    <span class="absolute top-0 left-0 translate-y-full group-hover:translate-y-0 transition-transform duration-300 text-cyan-400">Contact</span>
+                </a>
+            </nav>
+
+            <button class="md:hidden w-10 h-10 flex flex-col justify-center gap-1.5 cursor-none pointer-events-auto" id="menuBtn">
+                <span class="w-full h-[2px] bg-white transition-all"></span>
+                <span class="w-2/3 h-[2px] bg-white transition-all self-end"></span>
+            </button>
+        </div>
+    </header>
+
+    <main class="layer-ui w-full overflow-hidden">
+        
+        <section class="min-h-screen relative flex flex-col justify-center items-center px-4" id="home">
+            <div class="absolute inset-0 bg-grid opacity-20 pointer-events-none"></div>
+
+            <div class="relative z-10 text-center">
+                <div class="mb-6 overflow-hidden">
+                    <div class="hero-anim-1 translate-y-full opacity-0">
+                        <span class="inline-block px-3 py-1 border border-white/20 rounded-full text-[10px] uppercase tracking-[0.3em] text-cyan-400 bg-cyan-900/10 backdrop-blur-md">
+                            Status: <span class="text-white animate-pulse">Dad Loading...</span>
+                        </span>
+                    </div>
+                </div>
+
+                <h1 class="font-display font-bold uppercase leading-[0.9] tracking-tighter text-white mix-blend-difference mb-8">
+                    <div class="overflow-hidden">
+                        <div class="hero-anim-title translate-y-full text-5xl md:text-8xl lg:text-9xl">Muhammad</div>
+                    </div>
+                    <div class="overflow-hidden relative">
+                        <div class="hero-anim-title translate-y-full text-5xl md:text-8xl lg:text-9xl text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-blue-600">
+                            Sabri
+                        </div>
+                        <div class="hero-anim-title translate-y-full absolute top-0 left-0 w-full text-5xl md:text-8xl lg:text-9xl text-cyan-400 opacity-30 blur-sm">Sabri</div>
+                    </div>
+                    <div class="overflow-hidden">
+                        <div class="hero-anim-title translate-y-full text-4xl md:text-7xl lg:text-8xl text-gray-500">Zhalifunnas</div>
+                    </div>
+                </h1>
+
+                <div class="max-w-xl mx-auto overflow-hidden">
+                    <p class="hero-anim-text translate-y-full text-lg md:text-xl text-gray-400 font-light leading-relaxed">
+                        Digital Strategist & Creative Technologist. Turning <span class="text-white font-serif italic">wild ideas</span> into engaging realities at Ikram Academy.
+                    </p>
+                </div>
+
+                <div class="mt-12 overflow-hidden">
+                    <div class="hero-anim-btn translate-y-[150%]">
+                        <a href="#projects" class="group relative inline-flex items-center justify-center px-8 py-4 bg-white/5 border border-white/10 rounded-full overflow-hidden hover:border-cyan-400 transition-colors duration-500 cursor-none" data-hover-text="EXPLORE">
+                            <span class="absolute inset-0 w-full h-full bg-cyan-500/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></span>
+                            <span class="relative z-10 text-xs font-bold tracking-[0.2em] uppercase text-white flex items-center gap-2">
+                                Explore Portfolio <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="absolute bottom-10 left-10 hidden md:block">
+                <div class="text-[10px] font-mono text-gray-500 tracking-widest vertical-text transform -rotate-90 origin-bottom-left flex items-center gap-2">
+                    <span class="w-8 h-[1px] bg-gray-500"></span> SCROLL TO DISCOVER
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-surface2 relative overflow-hidden">
+             <div class="container mx-auto max-w-7xl px-4 text-center">
+                 <p class="text-xs font-mono text-cyan-400 tracking-widest mb-6">/// MANIFESTO</p>
+                 <h2 class="text-3xl md:text-5xl font-display font-bold text-white leading-tight">
+                     "I believe that <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">great content</span> is not about algorithms.<br> It is about <span class="font-serif italic text-white">empathy</span>."
+                 </h2>
+             </div>
+        </section>
+
+        <section id="about" class="py-32 relative z-10 px-4">
+            <div class="container mx-auto max-w-7xl">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                    
+                    <div class="lg:col-span-5 relative group" data-tilt>
+                        <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-blue-600 rounded-2xl blur opacity-20 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative h-[600px] w-full rounded-2xl overflow-hidden glass-panel flex items-center justify-center">
+                            <div class="absolute inset-0 w-full h-full">
+                                <img src="https://scontent.fcgk30-1.fna.fbcdn.net/v/t39.30808-6/325796954_2447412702080419_359708792984533322_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=6ee11a&_nc_eui2=AeEQEBd_ZgtohkcOpzfC0i834gsHov2C0EziCwei_YLQTE7t6ByJ7NizU-4JtnvHO1JBsgQ37YllHNXC8-kR0K1O&_nc_ohc=Rx23xokH7NkQ7kNvwF9mckg&_nc_oc=Adk2bQpwIoPVQWTpj8NhcVS4pPamEQ15Nyz_PyeiIJumLAJ6y5Yvpf7M8voETCgZeCA&_nc_zt=23&_nc_ht=scontent.fcgk30-1.fna&_nc_gid=Sqw4DTomQIlpxKCYd8Cy8w&oh=00_AfldemxPemxfAli32cStwzKgUG_gUMfLtf9JyczmG28AMQ&oe=6935C3B0" 
+                                     onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1000&auto=format&fit=crop'; console.log('Primary FB Image failed, using fallback.');"
+                                     alt="Sabri Profile" 
+                                     class="w-full h-full object-cover filter grayscale hover:grayscale-0 transition-all duration-700 scale-105 group-hover:scale-110">
+                                <div class="absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent opacity-90"></div>
+                            </div>
+                            
+                            <div class="absolute bottom-8 left-8 right-8 z-20">
+                                <div class="font-mono text-cyan-400 text-xs mb-2">/// IDENTITY_SCAN_COMPLETE</div>
+                                <h3 class="text-3xl font-display text-white mb-4">The Creator</h3>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-3 py-1 bg-white/10 backdrop-blur rounded text-[10px] uppercase tracking-wider text-white border border-white/20">Strategist</span>
+                                    <span class="px-3 py-1 bg-cyan-500/20 backdrop-blur rounded text-[10px] uppercase tracking-wider text-cyan-300 border border-cyan-500/30">Future Dad</span>
+                                    <span class="px-3 py-1 bg-white/10 backdrop-blur rounded text-[10px] uppercase tracking-wider text-white border border-white/20">Writer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 space-y-10 pl-0 lg:pl-10">
+                        <h2 class="text-5xl md:text-7xl font-display font-bold text-white leading-tight reveal-text">
+                            More Than Just <br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 italic font-serif">Pixels & Code</span>
+                        </h2>
+
+                        <div class="space-y-6 text-lg text-gray-400 font-light leading-relaxed">
+                            <p class="reveal-p">
+                                Halo, saya <strong class="text-white">Muhammad Sabri Zhalifunnas</strong>. Di usia 25 tahun, hidup saya adalah kanvas yang terus berkembang. Babak terbaru? Menjadi seorang <span class="text-gold font-serif italic border-b border-gold/30">calon ayah</span>. Ini bukan sekadar peran baru, tapi bahan bakar roket untuk ambisi saya menciptakan *legacy* yang nyata.
+                            </p>
+                            <p class="reveal-p">
+                                Di <strong class="text-white">Ikram Academy</strong>, saya menjembatani kesenjangan antara "Viral" dan "Value". Sebagai Social Media Specialist & Creative, saya tidak percaya pada konten kosong. Saya percaya pada cerita yang menggerakkan, visual yang menahan jempol, dan strategi yang menyentuh hati audiens.
+                            </p>
+                            
+                            <blockquote class="border-l-2 border-cyan-500 pl-6 py-2 my-8 text-xl text-white font-serif italic opacity-80 reveal-p">
+                                "Konten hebat bukan tentang algoritma, tapi tentang empati. Kita tidak mencari likes, kita membangun koneksi."
+                            </blockquote>
+                            
+                            <p class="reveal-p">
+                                Di luar jam kerja, saya adalah pengamat kehidupan. Menyerap inspirasi dari sinematografi, desain, dan literatur. Saya selalu siap beradaptasi karena dunia digital tidak pernah tidur, dan saya ingin menjadi orang yang menyalakan lampunya.
+                            </p>
+                        </div>
+
+                        <div class="pt-8">
+                            <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-400 mb-6">Technical Competence</h4>
+                            <div class="space-y-6">
+                                <div class="skill-item">
+                                    <div class="flex justify-between mb-2 text-xs uppercase tracking-wider text-white"><span>Social Strategy</span><span>95%</span></div>
+                                    <div class="h-[2px] w-full bg-gray-800 relative overflow-hidden"><div class="absolute top-0 left-0 h-full bg-cyan-400 w-0 transition-all duration-1000 ease-out skill-bar" data-width="95%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="flex justify-between mb-2 text-xs uppercase tracking-wider text-white"><span>Creative Direction</span><span>90%</span></div>
+                                    <div class="h-[2px] w-full bg-gray-800 relative overflow-hidden"><div class="absolute top-0 left-0 h-full bg-purple-400 w-0 transition-all duration-1000 ease-out skill-bar" data-width="90%"></div></div>
+                                </div>
+                                <div class="skill-item">
+                                    <div class="flex justify-between mb-2 text-xs uppercase tracking-wider text-white"><span>Analytics & Research</span><span>85%</span></div>
+                                    <div class="h-[2px] w-full bg-gray-800 relative overflow-hidden"><div class="absolute top-0 left-0 h-full bg-blue-400 w-0 transition-all duration-1000 ease-out skill-bar" data-width="85%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-32 px-4 relative z-10 bg-surface/30">
+            <div class="container mx-auto max-w-7xl">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                    <div>
+                        <span class="text-cyan-400 text-xs font-mono uppercase tracking-widest block mb-4">/// CAPABILITIES</span>
+                        <h2 class="text-4xl md:text-6xl font-display font-bold text-white">What I Do</h2>
+                    </div>
+                    <p class="text-gray-400 max-w-md mt-6 md:mt-0">Bridging the gap between raw data and compelling visual narratives. Click below to explore.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <button onclick="openServiceModal('digital-strategy')" class="glass-panel p-10 rounded-2xl group hover:bg-white/5 transition-all text-left cursor-none service-card">
+                        <div class="w-12 h-12 bg-cyan-500/10 rounded-full flex items-center justify-center text-cyan-400 mb-8 group-hover:scale-110 transition-transform">
+                            <i data-lucide="target"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Digital Strategy</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Membangun roadmap digital yang komprehensif. Bukan sekadar posting, tapi tentang timing, placement, dan persona.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 uppercase tracking-wide">
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-cyan-400 rounded-full"></div> Content Audit</li>
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-cyan-400 rounded-full"></div> Competitor Analysis</li>
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-cyan-400 rounded-full"></div> Growth Hacking</li>
+                        </ul>
+                        <div class="mt-8 pt-4 border-t border-white/10 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-xs text-cyan-400 uppercase tracking-widest font-bold">Explore Detail</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-cyan-400"></i>
+                        </div>
+                    </button>
+
+                    <button onclick="openServiceModal('creative-direction')" class="glass-panel p-10 rounded-2xl group hover:bg-white/5 transition-all text-left cursor-none service-card">
+                        <div class="w-12 h-12 bg-purple-500/10 rounded-full flex items-center justify-center text-purple-400 mb-8 group-hover:scale-110 transition-transform">
+                            <i data-lucide="palette"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Creative Direction</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Mengubah konsep abstrak menjadi visual yang memukau. Menjaga konsistensi brand di setiap touchpoint.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 uppercase tracking-wide">
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-purple-400 rounded-full"></div> Brand Identity</li>
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-purple-400 rounded-full"></div> Art Direction</li>
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-purple-400 rounded-full"></div> Visual Storytelling</li>
+                        </ul>
+                        <div class="mt-8 pt-4 border-t border-white/10 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-xs text-purple-400 uppercase tracking-widest font-bold">Explore Detail</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-purple-400"></i>
+                        </div>
+                    </button>
+
+                    <button onclick="openServiceModal('performance-marketing')" class="glass-panel p-10 rounded-2xl group hover:bg-white/5 transition-all text-left cursor-none service-card">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center text-blue-400 mb-8 group-hover:scale-110 transition-transform">
+                            <i data-lucide="bar-chart-2"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white mb-4">Performance Marketing</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">Data driven decision making. Memastikan setiap campaign memberikan ROI yang maksimal.</p>
+                        <ul class="text-xs text-gray-500 space-y-2 uppercase tracking-wide">
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-blue-400 rounded-full"></div> Ad Optimization</li>
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-blue-400 rounded-full"></div> A/B Testing</li>
+                            <li class="flex items-center gap-2"><div class="w-1 h-1 bg-blue-400 rounded-full"></div> Conversion Rate</li>
+                        </ul>
+                        <div class="mt-8 pt-4 border-t border-white/10 flex justify-between items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <span class="text-xs text-blue-400 uppercase tracking-widest font-bold">Explore Detail</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-blue-400"></i>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="relative z-20 overflow-hidden bg-bg">
+            <div class="container mx-auto px-4 py-20 flex justify-between items-end">
+                <div>
+                    <span class="text-cyan-400 text-xs font-mono uppercase tracking-widest block mb-4">/// ARCHIVE</span>
+                    <h2 class="text-4xl md:text-6xl font-display font-bold text-white mb-2">Selected Works</h2>
+                    <p class="text-gray-400">A curation of digital craftsmanship</p>
+                </div>
+                <div class="hidden md:flex gap-4">
+                    <button id="scrollLeftBtn" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-none"><i data-lucide="arrow-left"></i></button>
+                    <button id="scrollRightBtn" class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-colors cursor-none"><i data-lucide="arrow-right"></i></button>
+                </div>
+            </div>
+
+            <div class="gallery-track-wrap cursor-none" id="galleryContainer">
+                <div class="gallery-track" id="galleryTrack">
+                    </div>
+            </div>
+
+            <div class="container mx-auto px-4 pb-20 mt-12 flex justify-center">
+                <div class="w-full h-[1px] bg-white/10 relative overflow-hidden max-w-md">
+                    <div class="absolute top-0 left-0 h-full bg-cyan-400 w-0" id="scrollProgress"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-32 px-4 relative z-10 border-t border-white/5">
+            <div class="container mx-auto max-w-7xl">
+                <div class="flex flex-col md:flex-row gap-16">
+                    <div class="md:w-1/3 sticky top-32 h-fit">
+                        <span class="text-cyan-400 text-xs font-mono uppercase tracking-widest block mb-4">/// WORKFLOW</span>
+                        <h2 class="text-4xl md:text-5xl font-display font-bold text-white mb-6">How I Work</h2>
+                        <p class="text-gray-400 leading-relaxed">Metodologi yang terstruktur namun fleksibel untuk memastikan setiap proyek mencapai potensinya.</p>
+                    </div>
+                    <div class="md:w-2/3 space-y-12">
+                        <div class="group border-b border-white/10 pb-12 hover:border-cyan-400 transition-colors">
+                            <span class="text-4xl font-display font-bold text-white/20 group-hover:text-cyan-400 transition-colors">01</span>
+                            <h3 class="text-2xl font-bold text-white mt-4 mb-4">Discovery & Audit</h3>
+                            <p class="text-gray-400">Membedah masalah hingga ke akarnya. Saya memulai dengan audit menyeluruh terhadap kehadiran digital Anda, kompetitor, dan aspirasi brand.</p>
+                        </div>
+                        <div class="group border-b border-white/10 pb-12 hover:border-purple-400 transition-colors">
+                            <span class="text-4xl font-display font-bold text-white/20 group-hover:text-purple-400 transition-colors">02</span>
+                            <h3 class="text-2xl font-bold text-white mt-4 mb-4">Strategy & Concept</h3>
+                            <p class="text-gray-400">Menerjemahkan temuan menjadi rencana aksi. Di sini ide-ide liar dijinakkan menjadi strategi konten yang kohesif dan actionable.</p>
+                        </div>
+                        <div class="group border-b border-white/10 pb-12 hover:border-blue-400 transition-colors">
+                            <span class="text-4xl font-display font-bold text-white/20 group-hover:text-blue-400 transition-colors">03</span>
+                            <h3 class="text-2xl font-bold text-white mt-4 mb-4">Creation & Execution</h3>
+                            <p class="text-gray-400">Dimana sihir terjadi. Desain, copywriting, dan visual dipadukan dengan presisi piksel untuk menciptakan aset yang siap diluncurkan.</p>
+                        </div>
+                        <div class="group border-b border-white/10 pb-12 hover:border-green-400 transition-colors">
+                            <span class="text-4xl font-display font-bold text-white/20 group-hover:text-green-400 transition-colors">04</span>
+                            <h3 class="text-2xl font-bold text-white mt-4 mb-4">Launch & Optimize</h3>
+                            <p class="text-gray-400">Peluncuran hanyalah awal. Saya memantau performa, menganalisis data, dan melakukan iterasi untuk pertumbuhan berkelanjutan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="journal" class="py-32 px-4 relative z-10 bg-surface/20">
+            <div class="container mx-auto max-w-6xl">
+                <div class="text-center mb-20">
+                    <span class="text-cyan-400 text-xs font-mono uppercase tracking-widest block mb-4">/// BRAIN_DUMP</span>
+                    <h2 class="text-4xl md:text-6xl font-display font-bold text-white">Thoughts & Insights</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <article class="glass-panel p-8 rounded-2xl group cursor-none hover-journal flex flex-col h-full">
+                        <div class="text-xs font-mono text-gray-500 mb-4">OCT 24, 2024</div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">The Psychology of the Scroll</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">Mengapa kita berhenti pada satu konten dan melewatkan yang lain? Analisis mendalam tentang hook visual dan pola atensi manusia di era digital.</p>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white border-b border-transparent group-hover:border-cyan-400 transition-all pb-1 w-fit">Read Article <i data-lucide="arrow-up-right" class="ml-2 w-3 h-3"></i></a>
+                    </article>
+
+                    <article class="glass-panel p-8 rounded-2xl group cursor-none hover-journal flex flex-col h-full">
+                        <div class="text-xs font-mono text-gray-500 mb-4">SEP 10, 2024</div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">Building Digital Legacy</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">Refleksi pribadi tentang bagaimana menjadi orang tua mengubah perspektif saya tentang apa yang kita tinggalkan di internet. Bukan sekadar jejak digital, tapi warisan nilai.</p>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white border-b border-transparent group-hover:border-cyan-400 transition-all pb-1 w-fit">Read Article <i data-lucide="arrow-up-right" class="ml-2 w-3 h-3"></i></a>
+                    </article>
+
+                    <article class="glass-panel p-8 rounded-2xl group cursor-none hover-journal flex flex-col h-full">
+                        <div class="text-xs font-mono text-gray-500 mb-4">AUG 05, 2024</div>
+                        <h3 class="text-2xl font-bold text-white mb-4 group-hover:text-cyan-400 transition-colors">AI vs. Human Creativity</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6 flex-grow">Mengapa AI tidak akan menggantikan seniman sejati, melainkan hanya akan menggantikan mereka yang menolak beradaptasi dengan alat baru. Seni tetap butuh jiwa.</p>
+                        <a href="#" class="inline-flex items-center text-xs font-bold uppercase tracking-widest text-white border-b border-transparent group-hover:border-cyan-400 transition-all pb-1 w-fit">Read Article <i data-lucide="arrow-up-right" class="ml-2 w-3 h-3"></i></a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <div class="py-16 bg-white text-bg overflow-hidden relative rotate-1 scale-105 border-y-8 border-cyan-500">
+            <div class="flex whitespace-nowrap marquee-text animate-marquee">
+                <span class="text-6xl md:text-8xl font-display font-bold px-8 opacity-20">STRATEGY • CREATIVITY • LEGACY •</span>
+                <span class="text-6xl md:text-8xl font-display font-bold px-8 opacity-20">STRATEGY • CREATIVITY • LEGACY •</span>
+                <span class="text-6xl md:text-8xl font-display font-bold px-8 opacity-20">STRATEGY • CREATIVITY • LEGACY •</span>
+                <span class="text-6xl md:text-8xl font-display font-bold px-8 opacity-20">STRATEGY • CREATIVITY • LEGACY •</span>
+            </div>
+        </div>
+
+        <section id="contact" class="min-h-screen py-32 px-4 relative flex items-center justify-center bg-bg overflow-hidden">
+            <div class="absolute inset-0 bg-grid opacity-10 pointer-events-none"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-cyan-900/20 rounded-full blur-[100px] pointer-events-none animate-pulse-glow"></div>
+            
+            <div class="container mx-auto max-w-6xl text-center relative z-10">
+                <p class="text-cyan-400 text-xs font-mono uppercase tracking-[0.3em] mb-6">Initiate Protocol: Connection</p>
+                <h2 class="glitch text-6xl md:text-9xl font-display font-bold text-white mb-16 cursor-none hover-text-effect mix-blend-overlay" data-text="LET'S TALK">LET'S TALK</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                    <a href="https://wa.me/6285753663630" target="_blank" class="glass-panel p-10 rounded-2xl group flex flex-col items-center justify-center hover:bg-green-500/10 transition-all cursor-none" data-hover-text="CHAT">
+                        <i data-lucide="message-circle" class="w-12 h-12 text-green-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xl font-bold text-white">WhatsApp</span>
+                        <span class="text-xs text-gray-500 mt-2 uppercase tracking-widest">Fast Response</span>
+                    </a>
+                    <a href="https://www.instagram.com/abizhalifunnas/" target="_blank" class="glass-panel p-10 rounded-2xl group flex flex-col items-center justify-center hover:bg-pink-500/10 transition-all cursor-none" data-hover-text="FOLLOW">
+                        <i data-lucide="instagram" class="w-12 h-12 text-pink-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xl font-bold text-white">Instagram</span>
+                        <span class="text-xs text-gray-500 mt-2 uppercase tracking-widest">Visual Diary</span>
+                    </a>
+                    <a href="https://www.facebook.com/aby.zhalifunnas?locale=id_ID" target="_blank" class="glass-panel p-10 rounded-2xl group flex flex-col items-center justify-center hover:bg-blue-600/10 transition-all cursor-none" data-hover-text="CONNECT">
+                        <i data-lucide="facebook" class="w-12 h-12 text-blue-500 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xl font-bold text-white">Facebook</span>
+                        <span class="text-xs text-gray-500 mt-2 uppercase tracking-widest">Social Connection</span>
+                    </a>
+                    <a href="mailto:shabrizhalifunnas@gmail.com" class="glass-panel p-10 rounded-2xl group flex flex-col items-center justify-center hover:bg-blue-400/10 transition-all cursor-none" data-hover-text="EMAIL">
+                        <i data-lucide="mail" class="w-12 h-12 text-blue-400 mb-6 group-hover:scale-110 transition-transform"></i>
+                        <span class="text-xl font-bold text-white">Email</span>
+                        <span class="text-xs text-gray-500 mt-2 uppercase tracking-widest">Formal Inquiries</span>
+                    </a>
+                </div>
+
+                <form class="glass-panel p-10 rounded-2xl text-left max-w-2xl mx-auto border-t-4 border-cyan-500 relative overflow-hidden group">
+                    <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                        <div class="group relative">
+                            <input type="text" id="name" required class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-cyan-400 transition-colors peer placeholder-transparent" placeholder="Name">
+                            <label for="name" class="absolute left-0 top-4 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-4 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-cyan-400 peer-valid:-top-2 peer-valid:text-xs peer-valid:text-cyan-400">Name</label>
+                        </div>
+                        <div class="group relative">
+                            <input type="email" id="email" required class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-cyan-400 transition-colors peer placeholder-transparent" placeholder="Email">
+                            <label for="email" class="absolute left-0 top-4 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-4 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-cyan-400 peer-valid:-top-2 peer-valid:text-xs peer-valid:text-cyan-400">Email</label>
+                        </div>
+                    </div>
+                    <div class="group relative mb-10">
+                        <textarea id="message" rows="4" required class="w-full bg-transparent border-b border-gray-700 py-4 text-white focus:outline-none focus:border-cyan-400 transition-colors peer placeholder-transparent" placeholder="Message"></textarea>
+                        <label for="message" class="absolute left-0 top-4 text-gray-500 text-sm transition-all peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-500 peer-placeholder-shown:top-4 peer-focus:-top-2 peer-focus:text-xs peer-focus:text-cyan-400 peer-valid:-top-2 peer-valid:text-xs peer-valid:text-cyan-400">What's on your mind?</label>
+                    </div>
+                    <button type="button" class="w-full py-5 bg-white text-black font-bold uppercase tracking-widest hover:bg-cyan-400 transition-colors cursor-none relative overflow-hidden group/btn">
+                        <span class="relative z-10">Send Message</span>
+                        <div class="absolute inset-0 bg-cyan-400 transform scale-x-0 group-hover/btn:scale-x-100 transition-transform origin-left ease-out duration-500"></div>
+                    </button>
+                </form>
+
+                <footer class="mt-20 border-t border-white/10 pt-10 flex flex-col md:flex-row justify-between items-center text-xs text-gray-600 uppercase tracking-widest">
+                    <p>&copy; 2025 Muhammad Sabri Zhalifunnas.</p>
+                    <p class="mt-4 md:mt-0">Engineered with ❤️ in Indonesia</p>
+                </footer>
+            </div>
+        </section>
+    </main>
+
+    <div class="modal-overlay" id="projectModal">
+        <button class="fixed top-8 right-8 z-[2001] w-14 h-14 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform cursor-none border border-black" id="closeProjectModal">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="modal-content-inject min-h-screen bg-bg">
+            </div>
+    </div>
+
+    <div class="modal-overlay" id="serviceModal">
+        <button class="fixed top-8 right-8 z-[2001] w-14 h-14 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 transition-transform cursor-none border border-black" id="closeServiceModal">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="service-content-inject min-h-screen bg-bg">
+            </div>
+    </div>
+
+    <script>
+        // --- 1. DATA CENTER EXPANDED ---
+        
+        // --- SERVICES DATA (New Feature) ---
+        const services = {
+            "digital-strategy": {
+                title: "Digital Strategy",
+                icon: "target",
+                tagline: "Navigating the digital chaos with precision.",
+                description: "Strategi digital bukan sekadar posting di media sosial. Ini adalah tentang memahami ekosistem digital secara keseluruhan, mengidentifikasi peluang tersembunyi, dan mengeksekusi rencana yang terukur. Saya membantu brand Anda menemukan suara otentiknya di tengah kebisingan.",
+                deliverables: [
+                    "Comprehensive Social Media Audit",
+                    "Content Pillar Development",
+                    "Audience Persona Mapping",
+                    "Cross-Platform Roadmap",
+                    "Trend Forecasting & Analysis"
+                ],
+                approach: "Data-Driven + Human-Centric. Saya menggunakan data untuk menginformasikan keputusan, tetapi empati untuk membentuk pesan."
+            },
+            "creative-direction": {
+                title: "Creative Direction",
+                icon: "palette",
+                tagline: "Translating abstract concepts into visual realities.",
+                description: "Visual adalah bahasa universal pertama. Creative Direction yang kuat memastikan bahwa setiap piksel, warna, dan jenis huruf menceritakan kisah yang kohesif. Saya memimpin proses kreatif dari sketsa serbet hingga kampanye global.",
+                deliverables: [
+                    "Brand Identity Systems",
+                    "Art Direction for Shoots",
+                    "Visual Storytelling Frameworks",
+                    "UI/UX Design Guidance",
+                    "Motion Graphic Concepts"
+                ],
+                approach: "Aesthetic with Purpose. Cantik saja tidak cukup; desain harus memecahkan masalah dan menggerakkan emosi."
+            },
+            "performance-marketing": {
+                title: "Performance Marketing",
+                icon: "bar-chart-2",
+                tagline: "Converting attention into measurable action.",
+                description: "Kreativitas tanpa konversi hanyalah seni, bukan bisnis. Layanan Performance Marketing saya berfokus pada ROI. Saya mengoptimalkan setiap sen anggaran iklan Anda untuk memastikan hasil maksimal, baik itu leads, penjualan, atau brand awareness.",
+                deliverables: [
+                    "Paid Social Campaign Management",
+                    "A/B Testing & Optimization",
+                    "Conversion Rate Optimization (CRO)",
+                    "Detailed Analytics Reporting",
+                    "Retargeting Strategies"
+                ],
+                approach: "Test, Learn, Scale. Tidak ada asumsi, hanya hipotesis yang diuji dan divalidasi oleh data pasar nyata."
+            }
+        };
+
+        // --- PROJECTS DATA ---
+        const projects = [
+            {
+                id: 1,
+                title: "Nebula Brand",
+                category: "Identity System",
+                year: "2024",
+                client: "Nebula Space Corp",
+                role: "Art Director",
+                img: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=1200",
+                desc: "Merevolusi identitas visual perjalanan luar angkasa komersial. Kami meninggalkan kiasan fiksi ilmiah industri yang dingin menuju narasi eksplorasi yang hangat dan berpusat pada manusia.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=800",
+                    "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?q=80&w=800",
+                    "https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=800"
+                ],
+                stats: { "Impact": "+45% Brand Awareness", "Timeline": "3 Months", "Tools": "Figma, Blender" },
+                challenge: "Pasar wisata luar angkasa didominasi oleh estetika yang dingin dan teknikal. Nebula ingin tampil beda, lebih hangat dan mengundang.",
+                solution: "Kami menciptakan palet warna 'Deep Space Warmth' dan tipografi yang memadukan futurisme dengan humanisme."
+            },
+            {
+                id: 2,
+                title: "Cyber Glitch UI",
+                category: "Web Experience",
+                year: "2024",
+                client: "Envato Market",
+                role: "UI/UX Designer",
+                img: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200",
+                desc: "UI Kit brutalist dan berenergi tinggi yang dirancang untuk generasi esports. Memanfaatkan efek distorsi WebGL dan aberasi kromatik untuk menciptakan rasa urgensi digital.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1515630278258-407f66498911?q=80&w=800",
+                    "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=800",
+                    "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=800"
+                ],
+                stats: { "Sales": "500+ Copies", "Rating": "4.9/5.0", "Tech": "HTML5, WebGL" },
+                challenge: "Bagaimana membuat UI yang terasa 'rusak' secara estetik namun tetap fungsional dan aksesibel?",
+                solution: "Menggunakan CSS Grid yang ketat sebagai fondasi, dengan elemen dekoratif glitch yang tidak mengganggu flow konten utama."
+            },
+            {
+                id: 3,
+                title: "Aero Dashboard",
+                category: "UX Research",
+                year: "2023",
+                client: "AeroSystems",
+                role: "Lead Researcher",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200",
+                desc: "Mengurangi beban kognitif bagi pengontrol lalu lintas udara melalui sistem desain 'Dark Mode First'. Meningkatkan efisiensi respons sebesar 30% dalam uji stres simulasi.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800",
+                    "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?q=80&w=800",
+                    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800"
+                ],
+                stats: { "Efficiency": "+30%", "Errors": "-15%", "Users": "200+ Pilots" },
+                challenge: "Kelelahan mata adalah masalah utama bagi pilot yang menatap layar selama berjam-jam.",
+                solution: "Mengembangkan skema warna kontras rendah untuk elemen sekunder dan peringatan cerdas yang hanya muncul saat kritis."
+            },
+            {
+                id: 4,
+                title: "Crystal Arch",
+                category: "3D Visualization",
+                year: "2024",
+                client: "Modern Living",
+                role: "3D Artist",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1200",
+                desc: "Rendering hiper-realistik arsitektur kaca berkelanjutan di lingkungan tropis. Menghitung pembiasan cahaya dan pola kaustik untuk menjual mimpi hunian masa depan.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=800",
+                    "https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?q=80&w=800",
+                    "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=800"
+                ],
+                stats: { "Render Time": "48 Hours", "Engine": "Cycles", "Polygons": "5 Million" },
+                challenge: "Mensimulasikan integrasi alam dan struktur buatan tanpa terlihat artifisial.",
+                solution: "Menggunakan aset Megascans untuk vegetasi dan sistem pencahayaan HDRI kustom."
+            },
+            {
+                id: 5,
+                title: "Neon Pack",
+                category: "Packaging Design",
+                year: "2023",
+                client: "Glow Energy",
+                role: "Graphic Designer",
+                img: "https://images.unsplash.com/photo-1634152962476-4b8a00e1915c?q=80&w=1200",
+                desc: "Kemasan yang hidup di bawah sinar UV. Dirancang khusus untuk suasana kehidupan malam, mengubah produk itu sendiri menjadi aksesori fashion.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1595079676614-c682705a6109?q=80&w=800",
+                    "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=800",
+                    "https://images.unsplash.com/photo-1556740758-90de374c12ad?q=80&w=800"
+                ],
+                stats: { "Sales Increase": "200%", "Awards": "Best Packaging '23", "Material": "UV Ink" },
+                challenge: "Produk harus menonjol di rak toko yang terang DAN di klub malam yang gelap.",
+                solution: "Desain ganda dengan tinta UV invisible yang hanya muncul dalam kegelapan."
+            },
+            {
+                id: 6,
+                title: "Oceanic App",
+                category: "App Design",
+                year: "2024",
+                client: "Blue Planet",
+                role: "Product Designer",
+                img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1200",
+                desc: "Aplikasi donasi dengan gamifikasi visual. Setiap donasi membersihkan sampah virtual dari laut, memberikan kepuasan instan dan dampak visual nyata.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?q=80&w=800",
+                    "https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?q=80&w=800",
+                    "https://images.unsplash.com/photo-1551650975-87deedd944c3?q=80&w=800"
+                ],
+                stats: { "Downloads": "10k+", "Donations": "$50k Raised", "Rating": "4.8" },
+                challenge: "Mengubah tindakan donasi yang membosankan menjadi pengalaman yang adiktif.",
+                solution: "Mengimplementasikan sistem partikel fluid untuk merepresentasikan lautan yang menjadi lebih jernih seiring donasi."
+            },
+            {
+                id: 7,
+                title: "Zenith Fashion",
+                category: "E-Commerce",
+                year: "2023",
+                client: "Zenith Couture",
+                role: "Lead Developer",
+                img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200",
+                desc: "Website fashion minimalis dengan fokus pada fotografi produk high-fidelity dan transisi halaman yang mulus menggunakan Barba.js.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=800",
+                    "https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=800",
+                    "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=800"
+                ],
+                stats: { "Load Time": "0.8s", "Conversion": "+25%", "Platform": "Shopify Headless" },
+                challenge: "Menampilkan gambar resolusi 4K tanpa mengorbankan kecepatan loading.",
+                solution: "Implementasi lazy loading agresif dan format gambar WebP/AVIF."
+            },
+            {
+                id: 8,
+                title: "Apex Finance",
+                category: "Fintech",
+                year: "2024",
+                client: "Apex Global",
+                role: "Product Designer",
+                img: "https://images.unsplash.com/photo-1611974765270-ca12586343bb?q=80&w=1200",
+                desc: "Dashboard trading kripto real-time dengan visualisasi data yang kompleks namun mudah dipahami oleh pemula.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?q=80&w=800",
+                    "https://images.unsplash.com/photo-1605792657660-596af9009e82?q=80&w=800",
+                    "https://images.unsplash.com/photo-1620288627223-537482596590?q=80&w=800"
+                ],
+                stats: { "Users": "1M+", "Uptime": "99.99%", "Framework": "React" },
+                challenge: "Menyajikan data pasar yang sangat fluktuatif tanpa membuat user panik.",
+                solution: "Menggunakan kode warna psikologis dan smoothing pada grafik data."
+            },
+            {
+                id: 9,
+                title: "Echo Audio",
+                category: "Brand Identity",
+                year: "2023",
+                client: "Echo Systems",
+                role: "Art Director",
+                img: "https://images.unsplash.com/photo-1478737270239-2f02b77ac6d5?q=80&w=1200",
+                desc: "Rebranding perusahaan audio high-end. Menggunakan visualisasi gelombang suara generatif sebagai elemen grafis utama.",
+                gallery: [
+                    "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800",
+                    "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?q=80&w=800",
+                    "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=800"
+                ],
+                stats: { "Brand Value": "+200%", "Market Share": "Top 3", "Awards": "Red Dot" },
+                challenge: "Memvisualisasikan suara yang tidak terlihat.",
+                solution: "Menggunakan algoritma pemrosesan sinyal untuk menghasilkan pola grafis dari lagu-lagu populer."
+            }
+        ];
+
+        // --- 2. INITIALIZATION SEQUENCE ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initIcons();
+            initLoader();
+            initSmoothScroll();
+            initWebGL();
+            initCursor();
+            renderGallery();
+            initAnimations();
+            initAudio();
+            initMobileMenu();
+            initSplitText();
+            
+            // --- NEW FEATURE INITS ---
+            initRealTimeClock();
+            initClickFx();
+            
+            // --- NEW MASCOT SYSTEM INIT ---
+            initMascotSystem();
+        });
+
+        function initIcons() { lucide.createIcons(); }
+        
+        function initSplitText() {
+            // Split text for intricate animations
+            const titles = document.querySelectorAll('.hero-anim-title');
+            titles.forEach(title => {
+                new SplitType(title, { types: 'chars' });
+            });
+        }
+
+        // --- 3. LOADER ANIMATION (ENHANCED) ---
+        function initLoader() {
+            // Percentage Counter Logic
+            let percent = 0;
+            const percentEl = document.getElementById('loaderPercent');
+            const percentInterval = setInterval(() => {
+                percent += Math.floor(Math.random() * 5) + 1;
+                if(percent > 100) percent = 100;
+                percentEl.innerText = percent + '%';
+                if(percent === 100) clearInterval(percentInterval);
+            }, 30);
+
+            const tl = gsap.timeline();
+            
+            // Wait for loading text to finish
+            tl.to('.loader-text', { opacity: 0, duration: 0.5, delay: 2.5 })
+              .to('.loader-ring-svg', { scale: 0, opacity: 0, duration: 0.8, ease: 'back.in(1.7)' }, '<') // Animate Ring Out
+              .to('#loaderPercent', { opacity: 0, duration: 0.3 }, '<')
+              .to('.loader-wrap', { y: '-100%', duration: 1.2, ease: 'expo.inOut' })
+              .from('.hero-anim-title .char', { y: '100%', opacity:0, duration: 1, stagger: 0.02, ease: 'power4.out' }, '-=0.5')
+              .from('.hero-anim-1', { y: '100%', opacity: 0, duration: 1, ease: 'power3.out' }, '-=1')
+              .from('.hero-anim-text', { y: '100%', duration: 1, ease: 'power3.out' }, '-=1')
+              .from('.hero-anim-btn', { y: '150%', duration: 1, ease: 'back.out(1.7)' }, '-=0.8')
+              .add(() => {
+                  document.getElementById('webgl-canvas').classList.add('loaded');
+              }, '-=1');
+        }
+
+        // --- NEW FEATURE: CINEMATIC CLICK EFFECT ---
+        function initClickFx() {
+            window.addEventListener('click', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+
+                // Create Ripple
+                const ripple = document.createElement('div');
+                ripple.className = 'click-ripple';
+                document.body.appendChild(ripple);
+                gsap.fromTo(ripple, 
+                    { width: 0, height: 0, opacity: 1, left: x, top: y },
+                    { width: 200, height: 200, opacity: 0, duration: 0.8, ease: 'power2.out', onComplete: () => ripple.remove() }
+                );
+
+                // Create Sparks
+                for(let i=0; i<8; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'click-spark';
+                    document.body.appendChild(spark);
+                    
+                    const angle = Math.random() * Math.PI * 2;
+                    const dist = Math.random() * 50 + 20;
+                    
+                    gsap.fromTo(spark, 
+                        { x: x, y: y, opacity: 1, scale: 1 },
+                        { 
+                            x: x + Math.cos(angle) * dist, 
+                            y: y + Math.sin(angle) * dist, 
+                            opacity: 0, 
+                            scale: 0,
+                            duration: 0.6, 
+                            ease: 'power2.out',
+                            onComplete: () => spark.remove() 
+                        }
+                    );
+                }
+            });
+        }
+
+        // --- NEW FEATURE: REALTIME CLOCK ---
+        function initRealTimeClock() {
+            const clockEl = document.getElementById('clockDisplay');
+            
+            function updateClock() {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                clockEl.innerText = `${h}:${m}:${s}`;
+                requestAnimationFrame(updateClock);
+            }
+            updateClock();
+        }
+
+        // --- 4. SMOOTH SCROLL (LENIS) ---
+        let lenis;
+        function initSmoothScroll() {
+            lenis = new Lenis({
+                duration: 1.2,
+                easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                smooth: true,
+                direction: 'vertical',
+                gestureDirection: 'vertical',
+                smoothTouch: false,
+                touchMultiplier: 2,
+            });
+
+            // Scroll Progress
+            lenis.on('scroll', ({ scroll, limit }) => {
+                const progress = scroll / limit;
+                // Marquee effect handled by CSS, but can add scroll acceleration here if needed
+            });
+
+            function raf(time) {
+                lenis.raf(time);
+                requestAnimationFrame(raf);
+            }
+            requestAnimationFrame(raf);
+
+            // Connect GSAP ScrollTrigger
+            gsap.registerPlugin(ScrollTrigger);
+        }
+
+        // --- 5. AUDIO SYSTEM (GENERATIVE AMBIENCE) ---
+        let sound;
+        let isMuted = true;
+        function initAudio() {
+            sound = new Howl({
+                src: ['https://assets.mixkit.co/sfx/preview/mixkit-ethereal-fairy-win-85.mp3'], // Placeholder
+                loop: true,
+                volume: 0.2,
+                autoplay: false
+            });
+
+            const btn = document.getElementById('audioBtn');
+            btn.classList.add('muted');
+            
+            btn.addEventListener('click', () => {
+                isMuted = !isMuted;
+                if (!isMuted) {
+                    sound.play();
+                    sound.fade(0, 0.2, 1000);
+                    btn.classList.remove('muted');
+                } else {
+                    sound.fade(0.2, 0, 1000);
+                    setTimeout(() => sound.pause(), 1000);
+                    btn.classList.add('muted');
+                }
+            });
+        }
+
+        // --- 6. ADVANCED CURSOR ---
+        function initCursor() {
+            const dot = document.querySelector('.cursor-dot');
+            const ring = document.querySelector('.cursor-ring');
+            const label = document.querySelector('.cursor-label');
+            
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+            let ringX = 0, ringY = 0;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX; mouseY = e.clientY;
+            });
+
+            gsap.ticker.add(() => {
+                // Lerp for smooth delay
+                cursorX += (mouseX - cursorX) * 1; 
+                cursorY += (mouseY - cursorY) * 1;
+                
+                ringX += (mouseX - ringX) * 0.15; 
+                ringY += (mouseY - ringY) * 0.15;
+
+                gsap.set(dot, { x: cursorX, y: cursorY });
+                gsap.set(ring, { x: ringX, y: ringY });
+            });
+
+            // Hover interactions
+            const hoverables = document.querySelectorAll('a, button, .hover-journal, .gallery-item');
+            hoverables.forEach(el => {
+                el.addEventListener('mouseenter', () => document.body.classList.add('is-hovering'));
+                el.addEventListener('mouseleave', () => document.body.classList.remove('is-hovering'));
+            });
+            
+            // Service Card Hover
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    document.body.classList.add('is-view-service');
+                    label.textContent = "VIEW";
+                });
+                el.addEventListener('mouseleave', () => {
+                    document.body.classList.remove('is-view-service');
+                    label.textContent = "OPEN";
+                });
+            });
+        }
+
+        // --- 7. WEBGL BACKGROUND (THREE.JS + SHADERS) ---
+        function initWebGL() {
+            const canvas = document.querySelector('#webgl-canvas');
+            const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 100);
+            camera.position.z = 5;
+
+            // --- Custom Shader Material ---
+            const vertexShader = `
+                varying vec2 vUv;
+                void main() {
+                    vUv = uv;
+                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                }
+            `;
+
+            const fragmentShader = `
+                uniform float uTime;
+                uniform vec2 uMouse;
+                varying vec2 vUv;
+
+                vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+                vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
+                float snoise(vec2 v) {
+                    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
+                    vec2 i  = floor(v + dot(v, C.yy) );
+                    vec2 x0 = v - i + dot(i, C.xx);
+                    vec2 i1;
+                    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
+                    vec4 x12 = x0.xyxy + C.xxzz;
+                    x12.xy -= i1;
+                    i = mod289(i);
+                    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
+                    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
+                    m = m*m ;
+                    m = m*m ;
+                    vec3 x = 2.0 * fract(p * C.www) - 1.0;
+                    vec3 h = abs(x) - 0.5;
+                    vec3 ox = floor(x + 0.5);
+                    vec3 a0 = x - ox;
+                    m *= 1.79284291400159 - 0.85373472095314 * ( a0*a0 + h*h );
+                    vec3 g;
+                    g.x  = a0.x  * x0.x  + h.x  * x0.y;
+                    g.yz = a0.yz * x12.xz + h.yz * x12.yw;
+                    return 130.0 * dot(m, g);
+                }
+
+                void main() {
+                    vec2 st = vUv;
+                    float dist = distance(st, uMouse);
+                    float interact = 1.0 - smoothstep(0.0, 0.5, dist);
+                    float n = snoise(st * 3.0 + uTime * 0.1);
+                    float n2 = snoise(st * 6.0 - uTime * 0.2);
+                    float alpha = (n + n2) * 0.5;
+                    alpha += interact * 0.2;
+                    vec3 color = mix(vec3(0.01, 0.03, 0.07), vec3(0.13, 0.83, 0.93), alpha * 0.3);
+                    gl_FragColor = vec4(color, 1.0);
+                }
+            `;
+
+            const uniforms = {
+                uTime: { value: 0 },
+                uMouse: { value: new THREE.Vector2(0.5, 0.5) }
+            };
+
+            const geometry = new THREE.PlaneGeometry(20, 10);
+            const material = new THREE.ShaderMaterial({
+                vertexShader,
+                fragmentShader,
+                uniforms,
+                transparent: true
+            });
+
+            const mesh = new THREE.Mesh(geometry, material);
+            scene.add(mesh);
+
+            window.addEventListener('mousemove', (e) => {
+                uniforms.uMouse.value.x = e.clientX / window.innerWidth;
+                uniforms.uMouse.value.y = 1.0 - (e.clientY / window.innerHeight);
+            });
+
+            const clock = new THREE.Clock();
+            function animate() {
+                uniforms.uTime.value = clock.getElapsedTime();
+                renderer.render(scene, camera);
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+
+        // --- 8. PROJECT GALLERY LOGIC (IMPROVED & INFINITE FEEL) ---
+        function renderGallery() {
+            const track = document.getElementById('galleryTrack');
+            
+            projects.forEach((p, index) => {
+                const card = document.createElement('div');
+                card.className = "gallery-item flex-none w-[85vw] md:w-[600px] h-[60vh] md:h-[70vh] glass-panel rounded-2xl overflow-hidden relative group cursor-none";
+                card.innerHTML = `
+                    <div class="absolute inset-0 bg-black/40 group-hover:bg-black/0 transition-colors duration-500 z-10 pointer-events-none"></div>
+                    <div class="img-container w-full h-full">
+                        <img src="${p.img}" alt="${p.title}" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="absolute top-8 right-8 z-20 font-display text-6xl text-transparent opacity-20 pointer-events-none" style="-webkit-text-stroke: 1px white;">0${index+1}</div>
+                    
+                    <div class="absolute bottom-0 left-0 w-full p-8 z-20 bg-gradient-to-t from-bg via-bg/80 to-transparent translate-y-10 group-hover:translate-y-0 transition-transform duration-500 pointer-events-none">
+                        <span class="text-cyan-400 text-xs font-mono tracking-widest uppercase mb-2 block">${p.category}</span>
+                        <h3 class="text-3xl md:text-5xl font-display font-bold text-white mb-2">${p.title}</h3>
+                        <p class="text-gray-400 text-sm line-clamp-2 max-w-md opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">${p.desc}</p>
+                    </div>
+                `;
+                
+                // Cursor Interaction
+                card.addEventListener('mouseenter', () => {
+                    document.body.classList.add('is-view-project');
+                    document.querySelector('.cursor-label').textContent = 'VIEW CASE';
+                });
+                card.addEventListener('mouseleave', () => {
+                    document.body.classList.remove('is-view-project');
+                    document.querySelector('.cursor-label').textContent = 'OPEN';
+                });
+                
+                // Click -> Modal
+                card.addEventListener('click', () => openProjectModal(p));
+                
+                track.appendChild(card);
+            });
+
+            // Horizontal Scroll Logic (GSAP)
+            const gallerySection = document.getElementById('projects');
+            const scrollWidth = track.scrollWidth;
+            const winWidth = window.innerWidth;
+            
+            // Logic for Desktop
+            if (window.innerWidth > 768) {
+                const tween = gsap.to(track, {
+                    x: () => -(scrollWidth - winWidth),
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: gallerySection,
+                        pin: true,
+                        scrub: 1,
+                        end: () => "+=" + (scrollWidth - winWidth),
+                        onUpdate: (self) => {
+                            gsap.to('#scrollProgress', { width: (self.progress * 100) + '%' });
+                        }
+                    }
+                });
+
+                // Manual Controls
+                document.getElementById('scrollLeftBtn').addEventListener('click', () => {
+                    lenis.scrollTo(gallerySection, { offset: 0 }); // Reset to start (simplified)
+                });
+                document.getElementById('scrollRightBtn').addEventListener('click', () => {
+                   // Advanced: scroll lenis down to trigger scrub
+                   // For now simple jump
+                   lenis.scrollTo(gallerySection, { offset: 1000 }); 
+                });
+            }
+        }
+
+        // --- 9. MODAL LOGIC (PROJECTS) ---
+        function openProjectModal(p) {
+            const modal = document.getElementById('projectModal');
+            const container = modal.querySelector('.modal-content-inject');
+            
+            // Populate Content with More Detail
+            container.innerHTML = `
+                <div class="relative w-full h-[60vh] lg:h-[80vh]">
+                    <img src="${p.img}" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-bg to-transparent opacity-90"></div>
+                    
+                    <div class="absolute bottom-0 left-0 w-full p-8 md:p-20">
+                        <div class="container mx-auto">
+                            <span class="inline-block px-4 py-1 border border-white/20 rounded-full text-xs text-cyan-400 mb-4 bg-black/50 backdrop-blur">${p.category}</span>
+                            <h1 class="text-5xl md:text-8xl font-display font-bold text-white mb-6 animate-slide-up">${p.title}</h1>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-4 py-20 max-w-6xl relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-12">
+                        <div class="md:col-span-4 space-y-8 sticky top-20 h-fit">
+                            <div class="glass-panel p-8 rounded-2xl">
+                                <div class="mb-6">
+                                    <h4 class="text-xs text-gray-500 uppercase tracking-widest mb-1">Client</h4>
+                                    <p class="text-xl text-white font-serif italic">${p.client}</p>
+                                </div>
+                                <div class="mb-6">
+                                    <h4 class="text-xs text-gray-500 uppercase tracking-widest mb-1">Role</h4>
+                                    <p class="text-xl text-white">${p.role}</p>
+                                </div>
+                                <div class="mb-6">
+                                    <h4 class="text-xs text-gray-500 uppercase tracking-widest mb-1">Year</h4>
+                                    <p class="text-xl text-white font-mono">${p.year}</p>
+                                </div>
+                                
+                                <div class="border-t border-white/10 pt-6 mt-6">
+                                    <h4 class="text-xs text-cyan-400 uppercase tracking-widest mb-4">Project Stats</h4>
+                                    <ul class="space-y-3">
+                                        ${Object.entries(p.stats).map(([k, v]) => `
+                                            <li class="flex justify-between text-sm text-gray-300">
+                                                <span>${k}</span>
+                                                <span class="font-bold text-white">${v}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <a href="#" class="block w-full py-4 bg-cyan-500 text-bg text-center font-bold uppercase tracking-widest hover:bg-white transition-colors">Launch Live Site</a>
+                        </div>
+
+                        <div class="md:col-span-8 space-y-16">
+                            <div class="grid grid-cols-1 gap-10">
+                                <div class="glass-panel p-8 rounded-2xl border-l-4 border-l-purple-500">
+                                    <h3 class="text-xl font-bold text-white mb-4">The Challenge</h3>
+                                    <p class="text-gray-300 leading-relaxed font-light">${p.challenge}</p>
+                                </div>
+                                <div class="glass-panel p-8 rounded-2xl border-l-4 border-l-cyan-500">
+                                    <h3 class="text-xl font-bold text-white mb-4">The Solution</h3>
+                                    <p class="text-gray-300 leading-relaxed font-light">${p.solution}</p>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h3 class="text-2xl font-bold text-white mb-6">Overview</h3>
+                                <p class="text-lg text-gray-300 leading-relaxed font-light">${p.desc}</p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 gap-8">
+                                ${p.gallery.map(src => `
+                                    <div class="rounded-xl overflow-hidden glass-panel group relative">
+                                        <div class="absolute inset-0 bg-cyan-500/0 group-hover:bg-cyan-500/20 transition-colors z-10"></div>
+                                        <img src="${src}" class="w-full h-auto transform group-hover:scale-105 transition-transform duration-700">
+                                    </div>
+                                `).join('')}
+                            </div>
+                            
+                            <div class="p-10 border border-white/10 rounded-2xl bg-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+                                <div>
+                                    <p class="text-gray-500 text-xs uppercase tracking-widest mb-2">Interested in similar results?</p>
+                                    <h3 class="text-2xl font-bold text-white">Let's work together</h3>
+                                </div>
+                                <button onclick="document.getElementById('projectModal').classList.remove('active'); lenis.scrollTo('#contact');" class="px-8 py-4 bg-white text-black font-bold uppercase tracking-widest hover:bg-cyan-400 transition-colors">Contact Me</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+            lenis.stop(); // Stop page scroll
+            lucide.createIcons();
+            
+            // Animasi Masuk
+            gsap.from('.animate-slide-up', { y: 100, opacity: 0, duration: 1, ease: 'power3.out', delay: 0.3 });
+        }
+
+        document.getElementById('closeProjectModal').addEventListener('click', () => {
+            document.getElementById('projectModal').classList.remove('active');
+            lenis.start();
+        });
+
+        // --- 10. MODAL LOGIC (SERVICES) ---
+        function openServiceModal(serviceId) {
+            const service = services[serviceId];
+            if (!service) return;
+
+            const modal = document.getElementById('serviceModal');
+            const container = modal.querySelector('.service-content-inject');
+            
+            container.innerHTML = `
+                <div class="service-modal-header" style="background-image: url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=2000&auto=format&fit=crop');">
+                    <div class="container mx-auto px-4 relative z-10">
+                        <span class="inline-block px-4 py-1 border border-white/20 rounded-full text-xs text-cyan-400 mb-4 bg-black/50 backdrop-blur">SERVICE DETAIL</span>
+                        <h1 class="text-5xl md:text-8xl font-display font-bold text-white mb-2 animate-slide-up">${service.title}</h1>
+                        <p class="text-xl md:text-2xl text-gray-300 font-serif italic animate-slide-up">${service.tagline}</p>
+                    </div>
+                </div>
+
+                <div class="container mx-auto px-4 py-20 max-w-5xl">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-6">Overview</h3>
+                            <p class="text-gray-300 leading-relaxed mb-10">${service.description}</p>
+                            
+                            <h3 class="text-xl font-bold text-white mb-4">My Approach</h3>
+                            <p class="text-gray-400 leading-relaxed border-l-4 border-purple-500 pl-6 py-2 bg-purple-500/5 rounded-r-lg">${service.approach}</p>
+                        </div>
+                        
+                        <div class="glass-panel p-10 rounded-2xl h-fit">
+                            <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-3">
+                                <i data-lucide="check-circle" class="text-cyan-400"></i> What You Get
+                            </h3>
+                            <ul class="space-y-4">
+                                ${service.deliverables.map(item => `
+                                    <li class="flex items-start gap-4 text-gray-300 border-b border-white/5 pb-4 last:border-0">
+                                        <span class="w-1.5 h-1.5 bg-cyan-400 rounded-full mt-2 shrink-0"></span>
+                                        ${item}
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            <button onclick="document.getElementById('serviceModal').classList.remove('active'); lenis.scrollTo('#contact');" class="w-full mt-8 py-4 bg-cyan-500 text-black font-bold uppercase tracking-widest hover:bg-white transition-colors">
+                                Book This Service
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.add('active');
+            lenis.stop();
+            lucide.createIcons();
+            
+            // Animasi
+            gsap.from('.animate-slide-up', { y: 50, opacity: 0, duration: 0.8, stagger: 0.1, ease: 'power3.out', delay: 0.2 });
+        }
+
+        document.getElementById('closeServiceModal').addEventListener('click', () => {
+            document.getElementById('serviceModal').classList.remove('active');
+            lenis.start();
+        });
+
+        // --- 11. ANIMATION TRIGGERS ---
+        function initAnimations() {
+            // Text Reveal on Scroll
+            gsap.utils.toArray('.reveal-text').forEach(el => {
+                gsap.from(el, {
+                    y: 50, opacity: 0, duration: 1.2, ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: "top 85%" }
+                });
+            });
+
+            gsap.utils.toArray('.reveal-p').forEach((el, i) => {
+                gsap.from(el, {
+                    y: 30, opacity: 0, duration: 1, delay: i * 0.1, ease: 'power3.out',
+                    scrollTrigger: { trigger: el, start: "top 90%" }
+                });
+            });
+
+            // Skill Bars
+            gsap.utils.toArray('.skill-item').forEach(item => {
+                const bar = item.querySelector('.skill-bar');
+                const width = bar.getAttribute('data-width');
+                ScrollTrigger.create({
+                    trigger: item,
+                    start: "top 90%",
+                    onEnter: () => bar.style.width = width
+                });
+            });
+
+            // Tilt Effect (Vanilla JS)
+            const tilter = document.querySelector('[data-tilt]');
+            if(tilter) {
+                tilter.addEventListener('mousemove', (e) => {
+                    const rect = tilter.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+                    const rotateX = ((y - centerY) / centerY) * -5;
+                    const rotateY = ((x - centerX) / centerX) * 5;
+                    
+                    tilter.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+                });
+                tilter.addEventListener('mouseleave', () => {
+                    tilter.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)`;
+                });
+            }
+        }
+
+        // --- 12. MOBILE MENU ---
+        function initMobileMenu() {
+            const btn = document.getElementById('menuBtn');
+            btn.addEventListener('click', () => {
+                lenis.scrollTo('#contact');
+            });
+        }
+
+        // -------------------------------------------------------------------------- //
+        //                    SYSTEM 2.0: PIXAR-STYLE MASCOT ENGINE                   //
+        // -------------------------------------------------------------------------- //
+        // Created exclusively for Sabri's Portfolio
+        // This system generates a 3D mascot programmatically using Three.js Primitives
+        // No external models required. Pure Code.
+        
+        function initMascotSystem() {
+            try {
+                // --- A. SETUP SCENE ---
+                const canvas = document.querySelector('#mascot-canvas');
+                const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+                renderer.setSize(window.innerWidth, window.innerHeight);
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+                const scene = new THREE.Scene();
+                
+                // Perspective Camera for depth
+                const camera = new THREE.PerspectiveCamera(45, window.innerWidth/window.innerHeight, 0.1, 1000);
+                camera.position.z = 20;
+
+                // --- B. LIGHTING (Studio Setup) ---
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+                scene.add(ambientLight);
+
+                const dirLight = new THREE.DirectionalLight(0x22d3ee, 1.0);
+                dirLight.position.set(5, 10, 7);
+                scene.add(dirLight);
+
+                const backLight = new THREE.PointLight(0x8b5cf6, 1, 20);
+                backLight.position.set(-5, 5, -5);
+                scene.add(backLight);
+
+                // --- C. CHARACTER CONSTRUCTION: "Z-01" (Zhalifunnas Unit 01) ---
+                const mascotGroup = new THREE.Group();
+                scene.add(mascotGroup);
+
+                // Materials - Safe for R128
+                const bodyMat = new THREE.MeshPhysicalMaterial({
+                    color: 0xeeeeee,
+                    roughness: 0.2,
+                    metalness: 0.1,
+                    clearcoat: 0.8,
+                    clearcoatRoughness: 0.1,
+                });
+
+                const faceMat = new THREE.MeshStandardMaterial({
+                    color: 0x111111,
+                    roughness: 0.2,
+                    metalness: 0.5,
+                });
+
+                const eyeMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee }); // Glowing Eyes
+                const blushMat = new THREE.MeshBasicMaterial({ color: 0xffaaaa, transparent: true, opacity: 0 });
+
+                // 1. Head (Main Sphere)
+                const headGeom = new THREE.SphereGeometry(1.2, 32, 32);
+                const head = new THREE.Mesh(headGeom, bodyMat);
+                mascotGroup.add(head);
+
+                // 2. Face Screen (Black area)
+                const faceGeom = new THREE.SphereGeometry(1.05, 32, 32, 0, Math.PI * 2, 0, Math.PI * 0.35);
+                const face = new THREE.Mesh(faceGeom, faceMat);
+                face.rotation.x = -Math.PI / 2;
+                face.position.z = 0.2;
+                head.add(face);
+
+                // 3. Eyes Group
+                const leftEyeGroup = new THREE.Group();
+                const rightEyeGroup = new THREE.Group();
+                leftEyeGroup.position.set(-0.35, 0.1, 1.15);
+                rightEyeGroup.position.set(0.35, 0.1, 1.15);
+                head.add(leftEyeGroup);
+                head.add(rightEyeGroup);
+
+                // Eye Geometry (FIXED FOR R128 COMPATIBILITY)
+                // Replaced CapsuleGeometry (new in r137) with scaled SphereGeometry (safe for r128)
+                const eyeGeom = new THREE.SphereGeometry(0.12, 16, 16);
+                eyeGeom.applyMatrix4(new THREE.Matrix4().makeScale(1, 1.5, 1)); // Scale Y to make it pill-shaped
+                eyeGeom.rotateX(Math.PI / 2); // Make it vertical initially
+                
+                const leftEye = new THREE.Mesh(eyeGeom, eyeMat);
+                const rightEye = new THREE.Mesh(eyeGeom, eyeMat);
+                leftEyeGroup.add(leftEye);
+                rightEyeGroup.add(rightEye);
+
+                // 4. Blushing Cheeks (Hidden by default)
+                const cheekGeom = new THREE.CircleGeometry(0.2, 16);
+                const leftCheek = new THREE.Mesh(cheekGeom, blushMat);
+                const rightCheek = new THREE.Mesh(cheekGeom, blushMat);
+                leftCheek.position.set(-0.6, -0.3, 1.0);
+                leftCheek.rotation.y = -0.5;
+                rightCheek.position.set(0.6, -0.3, 1.0);
+                rightCheek.rotation.y = 0.5;
+                head.add(leftCheek);
+                head.add(rightCheek);
+
+                // 5. Antenna
+                const antennaStem = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5), new THREE.MeshStandardMaterial({color: 0x888888}));
+                antennaStem.position.y = 1.4;
+                head.add(antennaStem);
+                const antennaBulb = new THREE.Mesh(new THREE.SphereGeometry(0.1), eyeMat);
+                antennaBulb.position.y = 1.65;
+                head.add(antennaBulb);
+
+                // 6. Floating Hands (Rayman Style)
+                const handGeom = new THREE.SphereGeometry(0.25, 16, 16);
+                const leftHand = new THREE.Mesh(handGeom, bodyMat);
+                const rightHand = new THREE.Mesh(handGeom, bodyMat);
+                
+                const handsGroup = new THREE.Group();
+                mascotGroup.add(handsGroup);
+                handsGroup.add(leftHand);
+                handsGroup.add(rightHand);
+
+                // --- D. STATE MACHINE & LOGIC ---
+                
+                const state = {
+                    mouseX: 0,
+                    mouseY: 0,
+                    velX: 0,
+                    velY: 0,
+                    isHovering: false,
+                    currentEmotion: 'neutral', // neutral, happy, shy, angry, sad, excited
+                    blinkInterval: null,
+                };
+
+                // Mouse Tracking
+                window.addEventListener('mousemove', (e) => {
+                    // Normalize mouse -1 to 1
+                    const nX = (e.clientX / window.innerWidth) * 2 - 1;
+                    const nY = -(e.clientY / window.innerHeight) * 2 + 1;
+                    
+                    // Calculate Velocity for "Angry/Dizzy" detection
+                    state.velX = Math.abs(nX - state.mouseX);
+                    state.velY = Math.abs(nY - state.mouseY);
+                    
+                    state.mouseX = nX;
+                    state.mouseY = nY;
+                });
+
+                // --- E. ANIMATION FUNCTIONS (GSAP POWERED) ---
+
+                function setExpression(emotion) {
+                    if (state.currentEmotion === emotion) return;
+                    state.currentEmotion = emotion;
+
+                    // Reset base props
+                    gsap.to(eyeMat.color, { r: 0.13, g: 0.83, b: 0.93, duration: 0.5 }); // Reset to cyan
+                    gsap.to(blushMat, { opacity: 0, duration: 0.5 });
+                    gsap.to(antennaBulb.scale, { x: 1, y: 1, z: 1, duration: 0.5 });
+
+                    switch(emotion) {
+                        case 'neutral':
+                            gsap.to([leftEye.scale, rightEye.scale], { x: 1, y: 1, duration: 0.3 });
+                            gsap.to([leftEye.rotation, rightEye.rotation], { z: 0, duration: 0.3 });
+                            break;
+                        
+                        case 'happy': // Squinting eyes inverted U shape
+                            gsap.to([leftEye.scale, rightEye.scale], { x: 1.2, y: 0.2, duration: 0.3 });
+                            gsap.to(eyeMat.color, { r: 1, g: 0.84, b: 0, duration: 0.3 }); // Gold
+                            // Jump
+                            gsap.to(mascotGroup.position, { y: "+=0.5", yoyo: true, repeat: 1, duration: 0.3 });
+                            break;
+
+                        case 'shy': // Eyes look down, blushing
+                            gsap.to([leftEye.scale, rightEye.scale], { x: 0.8, y: 0.8, duration: 0.5 });
+                            gsap.to(leftEyeGroup.rotation, { x: 0.5, y: 0.2, duration: 0.5 });
+                            gsap.to(rightEyeGroup.rotation, { x: 0.5, y: -0.2, duration: 0.5 });
+                            gsap.to(blushMat, { opacity: 0.6, duration: 0.5 });
+                            // Hide face
+                            gsap.to(head.rotation, { y: 0.5, x: 0.2, duration: 0.5 });
+                            // Hands cover face
+                            gsap.to(leftHand.position, { x: -0.4, y: -0.2, z: 0.8, duration: 0.5 });
+                            gsap.to(rightHand.position, { x: 0.4, y: -0.2, z: 0.8, duration: 0.5 });
+                            break;
+
+                        case 'angry': // Red eyes, slanted
+                            gsap.to(eyeMat.color, { r: 1, g: 0.0, b: 0.0, duration: 0.2 });
+                            gsap.to(leftEye.rotation, { z: -0.5, duration: 0.2 }); // Angry slant
+                            gsap.to(rightEye.rotation, { z: 0.5, duration: 0.2 });
+                            // Shake
+                            gsap.to(mascotGroup.position, { x: "+=0.1", yoyo: true, repeat: 5, duration: 0.05 });
+                            break;
+
+                        case 'confused': // One eye big, one small
+                            gsap.to(leftEye.scale, { x: 1.5, y: 1.5, duration: 0.3 });
+                            gsap.to(rightEye.scale, { x: 0.5, y: 0.5, duration: 0.3 });
+                            gsap.to(head.rotation, { z: 0.5, duration: 0.5 });
+                            break;
+                            
+                        case 'excited': // Big eyes, pulsating antenna
+                            gsap.to([leftEye.scale, rightEye.scale], { x: 1.3, y: 1.3, duration: 0.2 });
+                            gsap.to(antennaBulb.scale, { x: 2, y: 2, z: 2, yoyo: true, repeat: -1, duration: 0.2 });
+                            break;
+                    }
+                }
+
+                // Blinking Logic
+                function blink() {
+                    if (state.currentEmotion !== 'neutral') {
+                        setTimeout(blink, 3000);
+                        return;
+                    }
+                    gsap.to([leftEye.scale, rightEye.scale], { y: 0.1, duration: 0.1, yoyo: true, repeat: 1 });
+                    setTimeout(blink, Math.random() * 3000 + 2000);
+                }
+                blink();
+
+                // --- F. INTEGRATION WITH WEBSITE EVENTS ---
+
+                // 1. Hover Links (Happy)
+                document.querySelectorAll('a, button').forEach(el => {
+                    el.addEventListener('mouseenter', () => setExpression('happy'));
+                    el.addEventListener('mouseleave', () => setExpression('neutral'));
+                });
+
+                // 2. Section Based Triggers (ScrollTrigger)
+                // About Section -> Shy
+                ScrollTrigger.create({
+                    trigger: "#about",
+                    start: "top center",
+                    end: "bottom center",
+                    onEnter: () => setExpression('shy'),
+                    onLeave: () => setExpression('neutral'),
+                    onEnterBack: () => setExpression('shy'),
+                    onLeaveBack: () => setExpression('neutral')
+                });
+
+                // Contact Section -> Excited
+                ScrollTrigger.create({
+                    trigger: "#contact",
+                    start: "top center",
+                    onEnter: () => setExpression('excited'),
+                    onLeaveBack: () => setExpression('neutral')
+                });
+                
+                // Thoughts/Journal -> Confused (Thinking)
+                ScrollTrigger.create({
+                    trigger: "#journal",
+                    start: "top center",
+                    end: "bottom center",
+                    onEnter: () => setExpression('confused'),
+                    onLeave: () => setExpression('neutral')
+                });
+
+                // --- G. RENDER LOOP ---
+                const clock = new THREE.Clock();
+
+                function render() {
+                    const time = clock.getElapsedTime();
+                    
+                    // 1. Position Logic (Follow Mouse with Lag)
+                    // Convert mouse NDC to World Coordinates approx
+                    const targetX = state.mouseX * 8; // Multiplier for spread
+                    const targetY = state.mouseY * 4; 
+
+                    // Smooth Damp
+                    mascotGroup.position.x += (targetX - mascotGroup.position.x) * 0.05;
+                    mascotGroup.position.y += (targetY - mascotGroup.position.y) * 0.05;
+
+                    // 2. Idle Floating (Bobbing)
+                    mascotGroup.position.y += Math.sin(time * 2) * 0.005;
+                    
+                    // 3. Look At Mouse (Head Rotation)
+                    if (state.currentEmotion !== 'shy' && state.currentEmotion !== 'confused') {
+                        head.rotation.y = state.mouseX * 0.5;
+                        head.rotation.x = -state.mouseY * 0.5;
+                    }
+
+                    // 4. Hand Logic (Floating relative to body)
+                    if (state.currentEmotion !== 'shy') {
+                        // Left Hand
+                        leftHand.position.x = -0.8 + Math.sin(time * 3 + 1) * 0.1;
+                        leftHand.position.y = -0.5 + Math.cos(time * 2) * 0.1;
+                        leftHand.position.z = 0.2;
+                        
+                        // Right Hand
+                        rightHand.position.x = 0.8 + Math.cos(time * 3) * 0.1;
+                        rightHand.position.y = -0.5 + Math.sin(time * 2 + 1) * 0.1;
+                        rightHand.position.z = 0.2;
+                    }
+
+                    // 5. Velocity Check (Angry)
+                    if (state.velX > 0.1 || state.velY > 0.1) {
+                        setExpression('angry');
+                        // Debounce return to neutral
+                        clearTimeout(window.angryTimeout);
+                        window.angryTimeout = setTimeout(() => setExpression('neutral'), 500);
+                    }
+
+                    renderer.render(scene, camera);
+                    requestAnimationFrame(render);
+                }
+                render();
+
+                // Resize Handler
+                window.addEventListener('resize', () => {
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+                });
+                
+            } catch (err) {
+                console.error("Mascot Init Failed:", err);
+            }
+        }
+    </script>
+
+<!-- Added sound effects -->
+<script>
+var clickSound = new Howl({
+  src: ['data:audio/wav;base64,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'],
+  volume: 0.6
+});
+
+document.addEventListener('click', function() {
+    clickSound.play();
+});
+</script>
+
+</body>
+</html>
